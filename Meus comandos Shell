@@ -3,7 +3,7 @@
     #usuário@________.______.ufmg.br e utilizar sua senha
 #entendemos o primerio comando shell
 
-#ssh "nome_da_máquin"
+#ssh "nome_da_máquina"
     #O ssh é um comando que te permite entrar e operar uma máquina ou servidor 
     #de forma remota
 
@@ -46,6 +46,11 @@
     #E para isso utilizamos o grep, ele atua como um comando localizador e 
     #buscador, então utilizamos a seguinte sequência:
         #grep "texto que quer encontrar" arquivo.txt (tipo do arquivo)
+                    # grep -E "TIMING:|Benchmark time:" /CAMINHO/DO/ARQUIVO/ARQUIVO.out | tail -n 10
+                        #Aqui podemos utilizar a função grep para identificar no arquivo.out quanto tempo a simulação irá rodar
+                        # O -E cria o domínio de expressão regular estendida, dessa forma o | é interpretado como OU ao invés de
+                        # ser lido como uma str única, então procurando por "TIMING: ou Benchmark time:" no .out e solicitamos ao tail 
+                        # as últimas 10 linhas. 
 
 #nano
     #Ao encontrar seu amado arquivo percebe que há coisas que ainda precisam 
@@ -100,15 +105,25 @@
                 #DRAIN: Em estado de manutenção
     #NODELIST: O nome individual de cada máquina.
     
-#nvidia-smi -l 2
+#srun --jobid=<ID_DO_JOB_ATUAL> --pty nvidia-smi -l 2
     #o nvdia é um comando utilizado para o monitoramento em tempo real das placas de vídeo, que atualiza a cada 2s.
     
 #squeue 
     #É o comando que solicita ao Slurm uma lista dos jobs que estão na fila de processmento. Quais estão rodando (R)
     #Qausi estão esperando (PD) e em quanto tempo e em quais nós eles estão.
+        #Atualizção do squeue: utilizando o comando squeue -u $USER a lista dos jobs que aparecem são apenas a do meu 
+        #usuário, dessa forma a visualização fica bem mais precisa
     
 #watch squeue
     #Para entender o comando acima, primeiro precisamos entender o que o watch simboliza.
     # O watch vai executar de forma repetida em intervalos de tempo fixos uma atualização automatica da tela
     #então quando executamos o watch squeue o terminal se transforma em um painel em tempo real da fila que
     #é atualizado a cada 2s por padrão. E para sair do painel basta utilizar as teclas Ctrl + C.
+
+# scontrol show node | grep -E "NodeName=|BootTime=|SlurmdStartTime=|State=|Reason="
+    #As vezes seu JOB pode sumir sem nenhuma explicação, e um processo investigativo deve ser iniciado. 
+    #E uma das causas prováveis é a queda de energia e com esse comando conseguimos verificar o "BooTime=" que nos diz
+    #Quando aquela máquina reeniciou, e além disso a razão pela qual isso aconteceu em "Reason=", quando algo como: "Node unexpectedly rebooted"
+    #Significa que houve uma queda de energia e o sistema reeniciou de forma inesperada.
+
+
